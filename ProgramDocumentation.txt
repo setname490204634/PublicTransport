@@ -1,0 +1,147 @@
+﻿TECHNICAL DOCUMENTATION
+
+code itself is part of documentation, this file is about the main ideas, decomposition and I/O
+
+Program simulates public transport including every transporter and person, it can be used for any system with lines carrying passengers from station to station.
+The program uses discrete simulation with event handler as its core.
+
+here is original idea transleted by google:
+
+Problem: We have a city with public transport, e.g. buses, trams, metro run between stops. The goal is to create a simulation of this transport, according to which it would be possible to find out how it will behave in the event of line cancellation (road repair), reduction of car capacity (change to alternative transport), delays, a sudden influx of people going to the same station (fans going to hockey), adding a new line. As the main parameter, we will be interested in how the time spent traveling changes.
+
+Formalization: Using discrete simulation. Passengers will use the appropriate algorithm to find routes in the chart to select lines.
+
+Language: C# (forms)
+
+Algorithm proposal: The basis will be the calendar of events, in which there will be mainly vehicle arrivals and departures. It will be simulated for one day. Passengers can board the vehicle from the stop, they will choose their route either according to a random algorithm with weights, this will approximately simulate normal traffic. Or by modifying the BSF, if the target is a specific station, the possibility would be to select several stations that must be visited in a day. Example: I have to go to school, then go shopping and go home. home>school 6h wait> shop 1h wait>home. I will leave the choice of a specific algorithm for later.
+
+Inputs and outputs: the input will be a file with vehicle lines and parameters for the simulation. The output will be a log of events in the calendar and statistics of the time spent traveling. It will be possible to run a series of simulations with a changing parameter, in this case the next output will be a table in csv format for creating a graph.
+
+
+Interface: form window
+
+List of files and folders
+core.cs
+	- Here is the main part of the simulation. The simulation is handled by Model and its interface
+	-Line
+  	 	This class handles 1 line and its transporters; it periodically adds them and removes them when they come back.
+  	 	it's important to know that if lines is A<->B<->C  the transporter cycle is:     MAKE NEW TRANSPORTER -> A->B->C->B->A -> DELETE TRANSPORTER
+	-Transporter
+  	 	an individual transporter that has a list of passengers that it's carrying is responsible for loading and unloading passengers and moving to the next station.
+	-Station
+  	 	place where Passengers wait in queues for transporters to come. the queues are based on direction
+	-Passenger
+  	 	has a list of stations to visit and is responsible for choosing which station queue to get.
+	-Model
+  	 	controls everything, handles changes of parameters. It has event handler that controls when what happens
+	-EventHandler
+  	 	Priority queue of events based on time.
+	as you can see it's very similar how real world transport works
+	a few responsibilities like getting out of the transporter are moved from passenger to transporter/station.
+	Adionatelly most of the classes have support functions that return data/information for easier use
+fileLoader.cs
+	-takes care of file loading from chosen folder
+Form1.cs
+	-Handles user interface, for example buttons, choosing lines/stations, also shows time, logs and passengers waiting on station
+	-AddLog, AddCSVlog and logAll 
+    	writes few last logs to form and writes all logs to file if its chosen
+        csv is written directly to file
+	-check
+    	this is helper function to stop user from edition nonexistent simulation and adding incorrect values
+	-comboBoxes
+    	handles choosing line/station
+	-Add/confirm buttons + textBoxes
+    	changing or adding stuff in Model
+	-protection against crashing
+    	all text boxes where user can write number and comboBoxes where user chooses station/line are protected against incorrect values
+Form1.cs[Design], Form1.Designer.cs
+	-Placement of buttons, texts, boxes and other elements. It connect buttons to functions is Form1.cs
+	-time
+    	This shows how many time units have passed. it always stops at first event with chosen time
+	-load model from folder and choose log folder
+    	opens dialog and tries to set folders
+	-passengers, add
+    	this button adds randomly the amount of passengers across all stations, it also adds random stations to go for the new passengers.
+	-line, period, capacity, confirm
+    	choosing line, changing the text boxes and clicking confirm changes the parameters for chosen line
+	-station, passengers at the station, from, to, add, add
+    	if line is chosen above, user can choose station, passengers at the station shows current combined length of all queues
+    	-from adds amount of persons to the chosen station and sets random stations for them to go to
+    	-to adds amount of persons with chosen station as their next target across random stations
+	-steps, run
+    	runs simulation till the first event with time + steps to run written in the text box
+-testData
+	-here are some examples of transport systems to try and play with
+-tests.cs
+    -here are basic tests aimed and right inicialization and basic functions
+    -to run the tests you have to change constant at line 9 Form1.cs to true and ensure "testData" is copied in the  PublicTransport\PublicTransport\bin\Debug\net6.0-windows folder
+
+-Inputs
+	-input is folder with txt files with data about lines
+	-folder name is used as name for the simulation, and txt file names are names used for naming the lines
+	-exampleLine.txt
+    	here is example of how line format works
+    	comments are in []
+    	*start*
+    	3   [period in time units]
+    	1200	[capacity of one transporter]
+    	Depo Hostivar   [first terminal]
+    	Nemocnice Motol [second terminal]
+    	Nemocnice Motol, 0  [name of station, how long it takes from previous station in direction to 1st terminal]
+    	Petriny, 2
+    	Nadrazi Veleslavin, 2
+    	Borislavka, 2
+    	Dejvicka, 3
+    	Hradcanska, 1
+    	Malostranska, 2
+    	Staromestska, 1
+    	Mustek, 2
+    	Muzeum, 1
+    	Namesti Miru, 1
+    	Jiriho z Podebrad, 2
+    	Flora, 2
+    	Zelivskeho, 1
+    	Strasnicka, 3
+    	Skalka, 3
+    	Depo Hostivar, 3
+    	*end*
+-Outputs
+	-outputs are in the form itself, it shows the current state of simulation. and in files if output folder is chosen
+	-form
+    	it was explained in "List of files and folders" section
+	-folder
+    	-exampleLog.txt and exampleLog.csv
+        	both file have the same name based on simulation name and time of creation IRL
+        	-txt
+            	here are all the log messages
+        	-csv
+            	Time, curent time in the simulation
+                average travel time, passengerrs who were removed had some total travel time the average is calculated here
+                average time spend waiting, for all passenger counts how long they waited
+                curently waiting, length of all queus at stations
+                total passenger count, how many passengers are in simulation
+
+known limitations:
+    -on the same station there can't be 2 lines with the same direction.
+    -no lines are circular, that means that it can't have 2 same terminals. An example is subway 5 in Moscow.
+    -stations are the same on the way there and back. An example is line 16 at Plzeň at station  železniční poliklinika, it stops only in one way.
+    -no lines with only 1 station
+    -events with the same time can happen in no specific order, An example stations with portals in between that take 0 time will not work well in this program
+     loading and unloading passengers is instant. so its best to use this simulation for city public transport
+     but you can also use it for airplanes or ships. It just won't be accurate.
+    -Choosing stations randomly only picks direct lines to avoid path finding. its not as accurate but its fast and works well
+    -Not all originally promised features were added
+
+final thoughts
+	-using reference of class instance instead name of the variable "name" of the instance, it's mostly changed but its still sometimes used
+	-logs and events
+    	I don't like the logs. They are not used for some changes and they contain very little data and some changes/decisions aren't logged.
+    	events, there should be more event types and all should have its log message, there should be option to create any event automatically
+    	instead of manually clicking on the form, perhaps some extra file as input for that.
+    	it would be better if the simulation was completely deterministic, so the same data won't give different results
+    	that roots in the random choosing and handling events that occur at the same time
+	-there is no code that can make data analysis on the log file
+	-adding some path finding for the passengers
+	-adding more tests, unit test to be precise, I had problems with references and different versions so I decided it would be easier to write my own class for the tests.
+    -the program to be useful requires editing for specific use so its use is limited for users who can't code
+	-it would be nice to have some visualization

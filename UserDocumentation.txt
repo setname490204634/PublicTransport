@@ -1,0 +1,56 @@
+﻿This program simulates public transport
+
+here is step by step guide how to work with this program
+0 start the program by double clicking PublicTransport.exe
+1 input:
+	-make a folder where you want to have your output
+    -create folder with name you wish to use for the simulation. in the folder make txt file for each line you want to have in your simulation again the file name is used to name the line
+   	 here is example of how line format works
+   	 comments are in []
+   	 *start*
+   	 3   [period in time units]
+   	 1200    [capacity of one transporter]
+   	 Depo Hostivar   [first terminal]
+   	 Nemocnice Motol [second terminal]
+   	 Nemocnice Motol, 0  [name of station, how long it takes from previous station in direction to 1st terminal]
+   	 Petriny, 2
+   	 Nadrazi Veleslavin, 2
+   	 Borislavka, 2
+   	 Dejvicka, 3
+   	 Hradcanska, 1
+   	 Malostranska, 2
+   	 Staromestska, 1
+   	 Mustek, 2
+   	 Muzeum, 1
+   	 Namesti Miru, 1
+   	 Jiriho z Podebrad, 2
+   	 Flora, 2
+   	 Zelivskeho, 1
+   	 Strasnicka, 3
+   	 Skalka, 3
+   	 Depo Hostivar, 3
+   	 *end*
+2 load folder
+	-click on the "load model from folder" button and choose the folder you made in step 1
+	-click on the "choose log folder" button and choose the log folder you made in step 1
+(2.5) warm up the lines
+	-you can run the simulation without any people for some time because it would take the transporters quite some time before they get to all the stations
+ 	clicking on the run button till you see some transporter removed should do the trick
+3 add passengers
+	-there are multiple options how to add them from the top down
+    	-passengers + add, in the box you have to write the number how many new passengers you want, clicking the button next to it adds randomly the amount of passengers across all stations, it also adds random stations to go for the new passengers.
+   	 -before the next options you have to choose line and station it can be done by clicking the box labeled line and then the box labeled station
+    	-from adds amount of persons to the chosen station and sets random stations for them to go to
+   	 -to adds amount of persons with chosen station as their next target across random stations
+4 down at the bottom there is a box for how much time you want to pass in the simulation, change the number and click on run.
+	-on the top you can see how much time has passed
+	-on the left you can  read what happened in the simulation
+	-in the output folder you can't read all the logs and use the csv file in your favorite table processor to make graphs
+     in the csv the second column is how long it took the people who ended to get there all other columns are are real time
+
+here are some ideas you can try
+    -try reducing capacity or increasing period of line, this will slow down the traffic
+    -split line in 2 by making 2 files
+    -overload some station
+    -add more lines to your system
+

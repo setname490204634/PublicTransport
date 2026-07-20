@@ -1,0 +1,21 @@
+﻿3
+1200
+Depo Hostivar
+Nemocnice Motol
+Nemocnice Motol, 0
+Petriny, 2
+Nadrazi Veleslavin, 2
+Borislavka, 2
+Dejvicka, 3
+Hradcanska, 1
+Malostranska, 2
+Staromestska, 1
+Mustek, 2
+Muzeum, 1
+Namesti Miru, 1
+Jiriho z Podebrad, 2
+Flora, 2
+Zelivskeho, 1
+Strasnicka, 3
+Skalka, 3
+Depo Hostivar, 3

@@ -1,0 +1,10 @@
+6
+40
+Sports Arena
+Fitness Club
+Stadium Avenue, 0
+Fitness Center, 2
+Sports Complex, 1
+Olympic Park, 2
+Outdoor Stadium, 1
+Fitness Club, 2

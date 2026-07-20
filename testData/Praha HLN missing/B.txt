@@ -1,0 +1,28 @@
+﻿3
+1200
+Cerny Most
+Zlicin
+Zlicin, 0
+Stodulky, 2
+Luka, 3
+Luziny, 2
+Hurka, 2
+Nove Butovice, 2
+Jinonice, 2
+Radlicka, 2
+Smichovske nadrazi, 3
+Andel, 2
+Karlovo namesti, 2
+Narodni trida, 1
+Mustek, 1
+Namesti Republiky, 2
+Florenc, 1
+Krizikova, 2
+Invalidovna, 2
+Palmovka, 1
+Ceskomoravska, 2
+Vysocanska, 2
+Kolbenova, 2
+Hloubetin, 2
+Rajska zahrada, 2
+Cerny Most, 2

@@ -1,0 +1,15 @@
+5
+60
+Suburb Station
+Main Station
+Main Station, 0
+Central Square, 2
+West End, 2
+University Campus, 3
+Shopping Mall, 2
+Park Avenue, 1
+Lakeview Drive, 2
+Hillside Avenue, 1
+Green Valley, 2
+Eastside Junction, 1
+Suburb Station, 1

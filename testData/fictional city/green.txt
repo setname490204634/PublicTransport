@@ -1,0 +1,11 @@
+4
+45
+Downtown Hub
+International Plaza
+International Plaza, 0
+Business Park, 2
+Technology Hub, 1
+Industrial Area, 2
+Logistics Center, 1
+Commercial Zone, 2
+Downtown Hub, 1

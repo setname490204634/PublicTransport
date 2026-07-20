@@ -1,0 +1,16 @@
+3
+1200
+Hlavni nadrazi
+Zlicin
+Hlavni nadrazi, 0
+Muzeum, 1
+IP Pavlova, 2
+Vysehrad, 2
+Pražskeho povstani, 2
+Pankrac, 1
+Budejovicka, 2
+Kacerov, 1
+Roztyly, 3
+Chodov, 1
+Opatov, 2
+Haje, 3

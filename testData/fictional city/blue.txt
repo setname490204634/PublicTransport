@@ -1,0 +1,12 @@
+15
+50
+Waterfront Park
+Harbor View
+Harbor View, 0
+Fisherman's Wharf, 2
+Marina, 3
+Downtown Square, 2
+Financial District, 1
+Arts Center, 2
+Old Town Hall, 1
+Waterfront Park, 2

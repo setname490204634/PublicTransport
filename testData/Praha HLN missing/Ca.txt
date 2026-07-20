@@ -1,0 +1,13 @@
+﻿3
+1200
+Letnany
+Hlavni nadrazi
+Letnany, 0
+Prosek, 2
+Strizkov, 1
+Ladvi, 2
+Kobylisy, 3
+Nadrazi Holesovice, 3
+Vltavska, 2
+Florenc, 2
+Hlavni nadrazi, 1
